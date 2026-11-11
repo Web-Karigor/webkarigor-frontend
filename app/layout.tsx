@@ -74,6 +74,7 @@ export default function RootLayout({
         <Script id="google-tag-manager" strategy="beforeInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TJ44HQWH');`}
         </Script>
+        <meta name="google-site-verification" content="zmxo99e5aQM9oNr-FdvgrSOf8c1WycvZDc8NVLCwTFU" />
       </head>
       <body
         className={`
@@ -88,23 +89,23 @@ export default function RootLayout({
       >
         <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TJ44HQWH" height="0" width="0" style={{ display: "none", visibility: "hidden" }} title="Google Tag Manager" /></noscript>
         <QueryProvider>
-        <GtmEvents />
-        <SmoothScroll>
-        <GsapProvider>
-          <Preloader />
-          <GlobalCursor />
-          <div className="relative z-10 overflow-x-clip">
-            <Navbar />
-            <MobileBrand />
-            <main className="pb-[88px] lg:pb-0">{children}</main>
-            <Footer />
-          </div>
-          <ConsultationModal />
-          <StickyNav />
-          <FloatingActions />
-          <ScrollProgress />
-        </GsapProvider>
-        </SmoothScroll>
+          <GtmEvents />
+          <SmoothScroll>
+            <GsapProvider>
+              <Preloader />
+              <GlobalCursor />
+              <div className="relative z-10 overflow-x-clip">
+                <Navbar />
+                <MobileBrand />
+                <main className="pb-[88px] lg:pb-0">{children}</main>
+                <Footer />
+              </div>
+              <ConsultationModal />
+              <StickyNav />
+              <FloatingActions />
+              <ScrollProgress />
+            </GsapProvider>
+          </SmoothScroll>
         </QueryProvider>
       </body>
     </html>
