@@ -11,6 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useWebDesignDevelopmentServiceQuery } from "@/hooks/queries/useWebDesignDevelopmentServiceQuery";
+import { WEBSITE_SEO } from "@/lib/website-seo-content";
 
 const ICONS: Record<string, LucideIcon> = {
   corporate: MonitorCheck,
@@ -42,8 +43,6 @@ export default function Services() {
     [data],
   );
 
-  if (!services.length) return null;
-
   return (
     <section className="bg-[#f8fafb] py-[clamp(48px,6vw,76px)]">
       <div className="mx-auto flex w-full max-w-[1680px] flex-col gap-8 px-[clamp(20px,4vw,120px)] md:gap-10">
@@ -53,7 +52,7 @@ export default function Services() {
               Our Services
             </p>
             <h2 className="mt-3 m-0 max-w-[540px] font-montserrat text-[clamp(28px,3.2vw,40px)] font-bold leading-[1.15] tracking-[-0.02em] text-[#0c0d0e] max-md:mx-auto">
-              Our Web Design and Development Services
+              {WEBSITE_SEO.servicesHeading}
             </h2>
           </div>
           <p className="m-0 w-full max-w-[650px] font-manrope text-[16px] font-medium leading-[1.55] text-[#a4a8ad] max-md:mx-auto md:pb-0.5 lg:text-[18px]">

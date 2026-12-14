@@ -10,7 +10,9 @@ import Team from "@/components/services/website-design-development/Team";
 import WhyChoose from "@/components/services/website-design-development/WhyChoose";
 import HomeConsultation from "@/components/home/HomeConsultation";
 import ServiceMarquee from "@/components/services/ServiceMarquee";
+import { EcommerceContentSection, HireDevelopersHeading } from "@/components/seo/WebsiteSeoContent";
 import { WEBSITE_DESIGN_DEVELOPMENT_METADATA } from "@/lib/website-design-development-data";
+import { WEBSITE_SEO } from "@/lib/website-seo-content";
 import "@/styles/service-pages-laptop.css";
 
 export const revalidate = 900;
@@ -22,13 +24,15 @@ export default function WebsiteDesignDevelopmentPage() {
         <div className="svc-laptop bg-[#FFFEFB]">
             <Hero />
             <Services />
+            <EcommerceContentSection />
             <WhyChoose />
             <Integrations />
             <Portfolio />
             <Reviews />
+            <HireDevelopersHeading />
             <Team />
             <Pricing />
-            <FAQ className="bg-white" ctaHref="#contact" />
+            <FAQ className="bg-white" ctaHref="#contact" seoItems={WEBSITE_SEO.faqs} />
             <ServiceMarquee />
             <HomeConsultation />
         </div>

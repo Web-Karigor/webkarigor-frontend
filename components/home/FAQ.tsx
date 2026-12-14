@@ -10,9 +10,11 @@ import { homeSectionItem, splitTrailingWords } from "@/lib/home-page";
 
 export default function FAQ({
   className = "bg-[#FFFDF6]",
+  seoItems,
 }: {
   className?: string;
   ctaHref?: string;
+  seoItems?: readonly { question: string; answer: string }[];
 }) {
   const { data: homeData } = useHomePageQuery();
   const { data } = useFaqHomeQuery();
@@ -20,16 +22,18 @@ export default function FAQ({
 
   const heading = homeSectionItem(homeData?.data?.sections?.faq);
 
-  const badge = heading?.title?.trim() ?? "";
+  const badge = heading?.title?.trim() || (seoItems ? "Frequently Asked Questions" : "");
   const { head: headingAccent, tail: headingTitle } = useMemo(
-    () => splitTrailingWords(heading?.subtitle ?? "", 1),
-    [heading?.subtitle],
+    () => splitTrailingWords(heading?.subtitle || (seoItems ? "Frequently Asked Questions" : ""), 1),
+    [heading?.subtitle, seoItems],
   );
   const ctaText = heading?.cta_title?.trim() ?? "";
   const ctaLabel = heading?.cta_button_text?.trim() ?? "";
 
   const faqs = useMemo(
-    () =>
+    () => seoItems
+      ? seoItems.map((item, index) => ({ id: `seo-${index}`, ...item }))
+      :
       [...(data?.data?.posts ?? [])]
         .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
         .map((post) => ({
@@ -38,14 +42,14 @@ export default function FAQ({
           answer: post.fields?.answer?.trim() ?? "",
         }))
         .filter((item) => item.question && item.answer),
-    [data],
+    [data, seoItems],
   );
 
   const toggleFAQ = (index: number) => {
     setOpenIndex((current) => (current === index ? null : index));
   };
 
-  if (!faqs.length || !heading) return null;
+  if (!faqs.length || (!heading && !seoItems)) return null;
 
   const showHeader = Boolean(badge || headingAccent || headingTitle);
   const showCta = Boolean(ctaText || ctaLabel);

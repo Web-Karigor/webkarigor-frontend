@@ -10,9 +10,11 @@ import { wddSectionItem } from "@/lib/web-design-development-page";
 
 export default function FAQ({
   className = "bg-[#FFFDF6]",
+  seoItems,
 }: {
   className?: string;
   ctaHref?: string;
+  seoItems?: readonly { question: string; answer: string }[];
 }) {
   const { data: pageData } = useWebDesignDevelopmentPageQuery();
   const { data } = useFaqWebdesignQuery();
@@ -23,7 +25,9 @@ export default function FAQ({
   const ctaLabel = heading?.cta_text?.trim() ?? "";
 
   const faqs = useMemo(
-    () =>
+    () => seoItems
+      ? seoItems.map((item, index) => ({ id: `seo-${index}`, ...item }))
+      :
       [...(data?.data?.posts ?? [])]
         .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
         .map((post) => ({
@@ -32,14 +36,14 @@ export default function FAQ({
           answer: post.fields?.answer?.trim() ?? "",
         }))
         .filter((item) => item.question && item.answer),
-    [data],
+    [data, seoItems],
   );
 
   const toggleFAQ = (index: number) => {
     setOpenIndex((current) => (current === index ? null : index));
   };
 
-  if (!faqs.length || !heading || !ctaText || !ctaLabel) return null;
+  if (!faqs.length || (!heading && !seoItems)) return null;
 
   return (
     <section
@@ -107,16 +111,20 @@ export default function FAQ({
         </div>
 
         <div className="text-center">
-          <p className="faq-cta-heading mx-auto mb-6 max-w-[669px] font-montserrat text-[clamp(22px,4.2vw,42px)] font-bold leading-[140%] tracking-[-0.05em] text-black">
-            {ctaText}
-          </p>
-          <button
-            type="button"
-            onClick={openConsultationModal}
-            className="faq-cta cursor-pointer rounded-lg border border-[#000000] px-5 py-2 font-montserrat text-base font-semibold capitalize text-[#000000] md:px-6 md:py-3 md:text-lg"
-          >
-            {ctaLabel}
-          </button>
+          {ctaText ? (
+            <p className="faq-cta-heading mx-auto mb-6 max-w-[669px] font-montserrat text-[clamp(22px,4.2vw,42px)] font-bold leading-[140%] tracking-[-0.05em] text-black">
+              {ctaText}
+            </p>
+          ) : null}
+          {ctaLabel ? (
+            <button
+              type="button"
+              onClick={openConsultationModal}
+              className="faq-cta cursor-pointer rounded-lg border border-[#000000] px-5 py-2 font-montserrat text-base font-semibold capitalize text-[#000000] md:px-6 md:py-3 md:text-lg"
+            >
+              {ctaLabel}
+            </button>
+          ) : null}
         </div>
       </div>
     </section>
