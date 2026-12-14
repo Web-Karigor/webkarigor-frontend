@@ -6,11 +6,8 @@ import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { gsap } from "@/lib/gsap";
 import { useHomePageQuery } from "@/hooks/queries/useHomePageQuery";
-import {
-  homeSectionItem,
-  splitTwoLineHeading,
-  titleCaseName,
-} from "@/lib/home-page";
+import { useTeamsQuery } from "@/hooks/queries/useTeamsQuery";
+import { homeSectionItem, splitTwoLineHeading } from "@/lib/home-page";
 
 type TeamMember = {
   src: string;
@@ -270,30 +267,38 @@ function InfiniteSlideRow({
 
 export default function Team() {
   const sizes = useTeamCardSizes();
-  const { data } = useHomePageQuery();
-  const item = homeSectionItem(data?.data?.sections?.team);
+  const { data: homeData } = useHomePageQuery();
+  const { data: teamsData } = useTeamsQuery();
+  const item = homeSectionItem(homeData?.data?.sections?.team);
 
   const mapped = useMemo(() => {
-    if (!item?.home_team?.length) return null;
-    const members: TeamMember[] = item.home_team.map((media) => ({
-      src: media.url,
-      name: media.alt_text || titleCaseName(media.name),
-      designation: "",
-    }));
-    const mid = Math.ceil(members.length / 2) || 1;
-    const expert = splitTwoLineHeading(item.right_top_text || "");
-    const result = splitTwoLineHeading(item.bottom_left_text || "");
+    const members: TeamMember[] = [...(teamsData?.data?.posts ?? [])]
+      .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+      .map((post) => ({
+        src: post.fields?.image?.url ?? "",
+        name: post.fields?.name?.trim() ?? "",
+        designation: post.fields?.role?.trim() ?? "",
+      }))
+      .filter((member) => member.src && member.name);
+
+    if (!members.length) return null;
+
+    
+    const expert = splitTwoLineHeading(item?.right_top_text || "Expert Team");
+    const result = splitTwoLineHeading(item?.bottom_left_text || "Real Results");
+    const finalTeam = members.slice(0, 15);
+    const mid = Math.ceil(finalTeam.length / 2) || 1;
     return {
-      upperMembers: members.slice(0, mid),
-      lowerMembers: members.slice(mid).length
-        ? members.slice(mid)
-        : members.slice(0, mid),
+      upperMembers: finalTeam.slice(0, mid),
+      lowerMembers: finalTeam.slice(mid).length
+        ? finalTeam.slice(mid)
+        : finalTeam.slice(0, mid),
       expertLines: expert,
       resultLines: result,
       mobileTitle: expert[0],
       mobileSubtitle: result[0],
     };
-  }, [item]);
+  }, [item, teamsData]);
 
   if (!mapped) return null;
   const {

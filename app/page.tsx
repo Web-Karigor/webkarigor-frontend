@@ -7,20 +7,25 @@ import Clients from "@/components/home/Clients";
 import Offerings from "@/components/home/Offerings";
 
 export const revalidate = 900;
-
 /** Below-the-fold: code-split so first paint stays light. SSR kept so layout/SEO unchanged. */
 const AIFeature = dynamic(() => import("@/components/home/AIFeature"));
 const VideoSection = dynamic(() => import("@/components/home/VideoSection"));
 const TechServices = dynamic(() => import("@/components/home/TechServices"));
 const Case = dynamic(() => import("@/components/home/Case"));
 const Technologies = dynamic(() => import("@/components/home/Technologies"));
-const TrustedFounders = dynamic(() => import("@/components/home/TrustedFounders"));
+const TrustedFounders = dynamic(
+  () => import("@/components/home/TrustedFounders"),
+);
 const Team = dynamic(() => import("@/components/home/Team"));
 const Team2 = dynamic(() => import("@/components/home/Team2"));
-const PricingSection = dynamic(() => import("@/components/home/PricingSection"));
+const PricingSection = dynamic(
+  () => import("@/components/home/PricingSection"),
+);
 const HomeBanner = dynamic(() => import("@/components/home/HomeBanner"));
 const FAQ = dynamic(() => import("@/components/home/FAQ"));
-const HomeConsultation = dynamic(() => import("@/components/home/HomeConsultation"));
+const HomeConsultation = dynamic(
+  () => import("@/components/home/HomeConsultation"),
+);
 
 export default function Home() {
   return (
@@ -30,6 +35,7 @@ export default function Home() {
       <Clients />
       <HeroSlider />
       <Services />
+
       <AIFeature />
       <Offerings />
       <VideoSection />
