@@ -6,11 +6,8 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useHomePageQuery } from "@/hooks/queries/useHomePageQuery";
-import {
-  homeSectionItem,
-  splitTwoLineHeading,
-  titleCaseName,
-} from "@/lib/home-page";
+import { useTeamsQuery } from "@/hooks/queries/useTeamsQuery";
+import { homeSectionItem, splitTwoLineHeading } from "@/lib/home-page";
 
 /** Full ring — Brand Appart uses 14 */
 const RING_COUNT = 14;
@@ -32,19 +29,30 @@ export default function Team2() {
   const rafRef = useRef(0);
   const radiusRef = useRef(480);
   const visibleRef = useRef(true);
-  const { data } = useHomePageQuery();
-  const item = homeSectionItem(data?.data?.sections?.team);
+  const { data: homeData } = useHomePageQuery();
+  const { data: teamsData } = useTeamsQuery();
+  const item = homeSectionItem(homeData?.data?.sections?.team);
 
   const { members, desktopResultLines } = useMemo(() => {
-    const base =
-      item?.home_team?.map((media) => ({
-        src: media.url,
-        name: media.alt_text || titleCaseName(media.name),
-        designation: "",
-      })) ?? [];
+    const base = [...(teamsData?.data?.posts ?? [])]
+      .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+      .map((post) => ({
+        src: post.fields?.image?.url ?? "",
+        name: post.fields?.name?.trim() ?? "",
+        designation: post.fields?.role?.trim() ?? "",
+      }))
+      .filter((member) => member.src && member.name);
 
     if (!base.length) {
-      return { members: [] as { src: string; name: string; designation: string; key: string }[], desktopResultLines: ["", ""] as const };
+      return {
+        members: [] as {
+          src: string;
+          name: string;
+          designation: string;
+          key: string;
+        }[],
+        desktopResultLines: ["", ""] as const,
+      };
     }
 
     return {
@@ -52,9 +60,11 @@ export default function Team2() {
         const m = base[i % base.length];
         return { ...m, key: `${i}-${m.src}` };
       }),
-      desktopResultLines: splitTwoLineHeading(item?.bottom_left_text || ""),
+      desktopResultLines: splitTwoLineHeading(
+        item?.bottom_left_text || "Real Results",
+      ),
     };
-  }, [item]);
+  }, [item, teamsData]);
 
   useLayoutEffect(() => {
     const stage = stageRef.current;

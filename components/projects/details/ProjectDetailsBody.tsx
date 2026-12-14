@@ -107,7 +107,7 @@ export default function ProjectDetailsBody({ project }: { project: ProjectDetail
             <div className="min-w-0">
               {project.detailsHtml ? (
                 <div
-                  className="pd-cms-details max-w-[865px]"
+                  className="pd-cms-details max-w-[865px] font-montserrat text-[clamp(14px,3.5vw,16px)] font-medium leading-[170%] text-[#4b5563] [&_a]:underline [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:font-montserrat [&_h2]:text-[clamp(22px,5.5vw,32px)] [&_h2]:font-bold [&_h2]:leading-[140%] [&_h2]:tracking-[-0.02em] [&_h2]:text-[#0A0A0A] [&_h2:first-child]:mt-0 [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:font-montserrat [&_h3]:text-[clamp(20px,5vw,28px)] [&_h3]:font-bold [&_h3]:leading-[140%] [&_h3]:tracking-[-0.02em] [&_h3]:text-[#0A0A0A] [&_h3:first-child]:mt-0 [&_li]:mt-2 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:m-0 [&_p+p]:mt-4 [&_strong]:font-semibold [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-5"
                   dangerouslySetInnerHTML={{ __html: project.detailsHtml }}
                 />
               ) : (

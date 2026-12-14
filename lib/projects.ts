@@ -127,39 +127,59 @@ function parsePlatforms(platform: string | undefined) {
 
 export function parseProjectMeta(shortDetails: string | undefined) {
   const html = shortDetails ?? "";
-  const pick = (label: string) => {
-    // Value may sit inside <strong> (e.g. "Execution : 30") or after it.
-    const block = html.match(
-      new RegExp(
-        `<div[^>]*>\\s*<strong>[^<]*${label}[^<]*</strong>[\\s\\S]*?</div>`,
-        "i",
-      ),
-    )?.[0];
-    if (!block) return "";
-    const text = stripHtml(block)
-      .replace(new RegExp(`^${label}\\s*:?\\s*`, "i"), "")
-      .replace(/^[:\s]+/, "")
-      .trim();
-    return text;
+
+  const pick = (...labels: string[]) => {
+    for (const label of labels) {
+      // Supports both card markup (<div><strong>Label</strong>…</div>)
+      // and plain CMS paragraphs (<p><strong>Label:</strong>…</p>).
+      const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const block =
+        html.match(
+          new RegExp(
+            `<(?:div|p)[^>]*>\\s*<strong>[^<]*${escaped}[^<]*</strong>[\\s\\S]*?</(?:div|p)>`,
+            "i",
+          ),
+        )?.[0] ??
+        html.match(
+          new RegExp(
+            `<strong>[^<]*${escaped}[^<]*</strong>[^<]*`,
+            "i",
+          ),
+        )?.[0];
+      if (!block) continue;
+      const text = stripHtml(block)
+        .replace(new RegExp(`^${escaped}\\s*:?\\s*`, "i"), "")
+        .replace(/^[:\s]+/, "")
+        .trim();
+      if (text) return text;
+    }
+    return "";
   };
 
+  const technology = pick("Technologies", "Technology");
+  const tools = pick("Tools");
+  const technologies =
+    technology && tools && technology !== tools
+      ? `${technology} · ${tools}`
+      : technology || tools;
+
   return {
-    execution: pick("Execution"),
-    clientName: pick("Client Name"),
-    projectArea: pick("Project Area"),
+    execution: pick("Execution", "Timeline"),
+    clientName: pick("Client Name", "Client"),
+    projectArea: pick("Project Area", "Industry", "Platform"),
     status: pick("Status"),
-    technologies: pick("Technologies"),
+    technologies,
   };
 }
 
-/** Pull CMS narrative HTML starting at the first heading (keeps Tailwind classes). */
+/**
+ * Normalize CMS project_details HTML for rendering.
+ * Keep the full markup — slicing at the first heading and stripping trailing
+ * </div> tags unbalances the tree and breaks layout (content nests incorrectly).
+ */
 export function extractProjectDetailsHtml(html: string | undefined) {
   if (!html?.trim()) return "";
-  const source = html.trim();
-  const headingIdx = source.search(/<h[23][\s>]/i);
-  let body = headingIdx >= 0 ? source.slice(headingIdx) : source;
-  body = body.replace(/(?:<\/div>\s*)+$/i, "").trim();
-  return body;
+  return html.trim();
 }
 
 function overviewKeyPoints(meta: ReturnType<typeof parseProjectMeta>) {

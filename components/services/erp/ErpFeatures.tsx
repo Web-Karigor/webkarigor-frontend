@@ -71,16 +71,16 @@ export default function ErpFeatures() {
           </p>
         </div>
 
-        <div className="erp-features-grid mx-auto grid w-full  grid-cols-1 items-stretch gap-6 md:grid-cols-3 md:gap-8 lg:gap-[52px]">
+        <div className="erp-features-grid mx-auto grid w-full grid-cols-1 items-stretch gap-5 md:grid-cols-4 md:gap-8 lg:gap-[12px]">
           {features.map((feature) => {
             const Icon = ICONS[feature.icon] ?? Settings;
             return (
               <article
                 key={feature.id}
-                className="erp-feature-card flex h-full w-full items-start gap-5 rounded-[20px] border-[0.5px] border-[#E0E0E0] bg-white p-6 shadow-[0_26px_60px_rgba(0,0,0,0.05)] md:gap-6 md:rounded-[22px] md:p-8 lg:gap-6 lg:rounded-[24px] lg:p-12"
+                className="erp-feature-card flex h-full w-full items-start gap-5 rounded-[20px] border-[0.5px] border-[#E0E0E0] bg-white p-5 shadow-[0_26px_60px_rgba(0,0,0,0.05)] sm:gap-2 sm:p-8 md:gap-6 md:rounded-[22px] md:p-6 lg:gap-6 lg:rounded-[24px] lg:p-4"
               >
                 <span
-                  className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
                   style={{
                     backgroundColor: feature.bg,
                     color: feature.color,
@@ -90,10 +90,10 @@ export default function ErpFeatures() {
                 </span>
 
                 <div className="flex min-w-0 flex-1 flex-col gap-2 md:gap-2.5">
-                  <h3 className="m-0 font-montserrat text-[17px] font-bold leading-[1.25] text-[#1D2939] md:text-[18px] lg:text-[20px]">
+                  <h3 className="m-0 font-montserrat text-[15px] font-bold leading-[1.25] text-[#1D2939] md:text-[14px] lg:text-[16px]">
                     {feature.title}
                   </h3>
-                  <p className="m-0 font-montserrat text-[14px] font-medium leading-[1.6] text-[#475467] md:text-[14px] lg:text-[15px]">
+                  <p className="m-0 font-montserrat text-[13px] font-medium leading-[1.6] text-[#475467] md:text-[13px] lg:text-[13px]">
                     {feature.description}
                   </p>
                 </div>

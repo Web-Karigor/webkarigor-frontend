@@ -38,7 +38,6 @@ export default function Home() {
       <Clients />
       <HeroSlider />
       <Services />
-      <EcommerceContentSection />
       <WhyChoose />
       <AIFeature />
       <Offerings />
