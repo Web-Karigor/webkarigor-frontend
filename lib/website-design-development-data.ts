@@ -1,9 +1,8 @@
 import content from "@/data/website-design-development-content.json";
-import { WEBSITE_SEO } from "@/lib/website-seo-content";
 
 export const WEBSITE_DESIGN_DEVELOPMENT_METADATA = {
-  title: WEBSITE_SEO.title,
-  description: WEBSITE_SEO.description,
+  title: "Website Design & Development",
+  description: "",
 };
 
 export const WEBSITE_DESIGN_DEVELOPMENT_HERO = {

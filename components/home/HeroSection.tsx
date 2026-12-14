@@ -5,8 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import StatsBadge from "@/components/home/StatsBadge";
 import { useHomePageQuery } from "@/hooks/queries/useHomePageQuery";
-import { homeSectionItem } from "@/lib/home-page";
-import { WEBSITE_SEO } from "@/lib/website-seo-content";
+import { homeSectionItem, splitHeroTitle } from "@/lib/home-page";
 
 const CTA = {
   href: "/contact-us",
@@ -18,36 +17,25 @@ function HeroTitle({
   line1,
   line2,
   line3,
-  semantic = true,
 }: {
   line1: string;
   line2: string;
   line3: string;
-  semantic?: boolean;
 }) {
-  const content = (
-    <>
-      <span className="hero-title block">{line1}</span>
-      {" "}
+  return (
+    <h1 className="max-w-[889px] px-1 text-center">
+      <p className="hero-title">{line1}</p>
       {line2 ? (
         <span className="hero-subtitle md:-mt-4 lg:-mt-[var(--hero-title-pull,1.5rem)] block">
           {line2}
         </span>
       ) : null}
-      {line2 && line3 ? " " : null}
       {line3 ? (
-        <span className="hero-title block md:-mt-4 lg:-mt-[var(--hero-title-pull,1.5rem)]">
+        <p className="hero-title md:-mt-4 lg:-mt-[var(--hero-title-pull,1.5rem)]">
           {line3}
-        </span>
+        </p>
       ) : null}
-    </>
-  );
-  return semantic ? (
-    <h1 className="max-w-[889px] px-1 text-center">{content}</h1>
-  ) : (
-    <div aria-hidden="true" className="max-w-[889px] px-1 text-center">
-      {content}
-    </div>
+    </h1>
   );
 }
 
@@ -132,14 +120,11 @@ function HeroMobilePhotoSlider({ left, right }: { left?: string; right?: string 
 export default function HeroSection() {
   const { data } = useHomePageQuery();
   const item = homeSectionItem(data?.data?.sections?.hero);
+  if (!item) return null;
 
-  const lines = {
-    line1: "Website Design and",
-    line2: "Development Company",
-    line3: "in Bangladesh",
-  };
-  const left = item?.left_down?.url;
-  const right = item?.right_top?.url;
+  const lines = splitHeroTitle(item.title, item.middle_title);
+  const left = item.left_down?.url;
+  const right = item.right_top?.url;
 
   return (
     <section className="hero-section relative isolate bg-[#FFFDF6] max-md:min-h-0 max-md:h-auto md:min-h-screen md:h-screen lg:min-h-screen">
@@ -158,8 +143,13 @@ export default function HeroSection() {
         </div>
 
         <div className="mt-8 flex flex-col items-center sm:mt-10">
-          <p className="hero-desc max-w-[840px] px-2">{WEBSITE_SEO.intro}</p>
-          <HeroCta label={item?.contact ?? ""} />
+          {item.text ? (
+            <div
+              className="hero-desc max-w-[840px] px-2"
+              dangerouslySetInnerHTML={{ __html: item.text }}
+            />
+          ) : null}
+          <HeroCta label={item.contact} />
         </div>
       </div>
 
@@ -184,11 +174,14 @@ export default function HeroSection() {
           </div>
 
           <div className="hero-col-center col-span-12 mt-8 flex flex-col items-center sm:mt-12 lg:col-span-6 lg:mt-[var(--hero-center-mt,255px)]">
-            <HeroTitle {...lines} semantic={false} />
-            <p className="hero-desc mt-8 max-w-[840px] px-2 sm:mt-12 md:mt-[96px] lg:mt-[var(--hero-desc-mt,96px)]">
-              {WEBSITE_SEO.intro}
-            </p>
-            <HeroCta label={item?.contact ?? ""} />
+            <HeroTitle {...lines} />
+            {item.text ? (
+              <div
+                className="hero-desc mt-8 max-w-[840px] px-2 sm:mt-12 md:mt-[96px] lg:mt-[var(--hero-desc-mt,96px)]"
+                dangerouslySetInnerHTML={{ __html: item.text }}
+              />
+            ) : null}
+            <HeroCta label={item.contact} />
           </div>
 
           <div className="col-span-12 flex justify-end lg:col-span-3">

@@ -18,7 +18,6 @@ import { useServicePostsQuery } from "@/hooks/queries/useServicePostsQuery";
 import { useServicesQuery } from "@/hooks/queries/useServicesQuery";
 import { homeSectionItem, splitTrailingWords, stripHtml } from "@/lib/home-page";
 import { mapServicePostsToStory } from "@/lib/service-posts";
-import { WEBSITE_SEO } from "@/lib/website-seo-content";
 import type { StoryService } from "@/types/service-posts";
 
 /* -------------------------------------------------------------------------- */
@@ -109,7 +108,9 @@ function useActiveIndex(progress: MotionValue<number>, total: number) {
 const ServicesHeader = memo(function ServicesHeader() {
   const { data } = useHomePageQuery();
   const item = homeSectionItem(data?.data?.sections?.services);
-  const split = splitTrailingWords(WEBSITE_SEO.servicesHeading, 3);
+  const split = item?.title
+    ? splitTrailingWords(item.title, 3)
+    : { head: "", tail: "" };
   const description = item?.subtitle ? stripHtml(item.subtitle) : "";
 
   return (
@@ -126,10 +127,7 @@ const ServicesHeader = memo(function ServicesHeader() {
             </span>
           ) : null}
           {split.tail ? (
-            <>
-              {" "}
-              <span className="section-heading-split-title">{split.tail}</span>
-            </>
+            <span className="section-heading-split-title">{split.tail}</span>
           ) : null}
         </h2>
       ) : null}
@@ -650,15 +648,12 @@ export default function Services() {
   if (!total) {
     return (
       <section
-        className="services-story relative"
+        className="services-story relative pointer-events-none"
         style={{
           height: `${(5 + INTRO_SCROLL_VIEWS) * SCROLL_VH_PER_STEP * 100}vh`,
         }}
-      >
-        <header className="services-story-header services-story-header--static relative z-20 text-center">
-          <ServicesHeader />
-        </header>
-      </section>
+        aria-hidden
+      />
     );
   }
 

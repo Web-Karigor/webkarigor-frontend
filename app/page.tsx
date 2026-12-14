@@ -5,16 +5,8 @@ import Services from "@/components/home/Services";
 import ProjectHoverCursor from "@/components/projects/ProjectHoverCursor";
 import Clients from "@/components/home/Clients";
 import Offerings from "@/components/home/Offerings";
-import { EcommerceContentSection, HireDevelopersHeading } from "@/components/seo/WebsiteSeoContent";
-import WhyChoose from "@/components/services/website-design-development/WhyChoose";
-import { WEBSITE_SEO } from "@/lib/website-seo-content";
-import type { Metadata } from "next";
 
 export const revalidate = 900;
-export const metadata: Metadata = {
-  title: WEBSITE_SEO.title,
-  description: WEBSITE_SEO.description,
-};
 
 /** Below-the-fold: code-split so first paint stays light. SSR kept so layout/SEO unchanged. */
 const AIFeature = dynamic(() => import("@/components/home/AIFeature"));
@@ -38,8 +30,6 @@ export default function Home() {
       <Clients />
       <HeroSlider />
       <Services />
-      <EcommerceContentSection />
-      <WhyChoose />
       <AIFeature />
       <Offerings />
       <VideoSection />
@@ -47,7 +37,6 @@ export default function Home() {
       <Case />
       <Technologies />
       <TrustedFounders />
-      <HireDevelopersHeading />
       <div className="hidden md:block">
         <Team />
       </div>
@@ -56,7 +45,7 @@ export default function Home() {
       </div>
       <PricingSection />
       <HomeBanner />
-      <FAQ seoItems={WEBSITE_SEO.faqs} />
+      <FAQ />
       <HomeConsultation />
     </div>
   );

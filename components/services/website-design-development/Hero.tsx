@@ -9,8 +9,6 @@ import {
   splitWddHeroTitle,
   wddSectionItem,
 } from "@/lib/web-design-development-page";
-import { WEBSITE_SEO } from "@/lib/website-seo-content";
-import content from "@/data/website-design-development-content.json";
 
 const TITLE_UNDERLINE = "/services/service-hero-underline.png";
 
@@ -18,14 +16,20 @@ export default function Hero() {
   const { data } = useWebDesignDevelopmentPageQuery();
   const item = wddSectionItem(data?.data?.sections?.hero);
 
-  const title = WEBSITE_SEO.h1;
-  const subtitle = WEBSITE_SEO.intro;
-  const buttonText = item?.button_text?.trim() || content.hero.primaryCta.label;
-  const imageUrl = item?.image?.url?.trim() || content.hero.banner_image;
+  if (!item) return null;
+
+  const title = item.title?.trim() ?? "";
+  const subtitle = item.subtitle?.trim() ?? "";
+  const buttonText = item.button_text?.trim() ?? "";
+  const imageUrl = item.image?.url?.trim() ?? "";
   const { label: hotlineLabel, phone: hotline } = parseWddContact(
-    item?.contact ?? `${content.hero.hotlineLabel}: ${content.hero.hotline}`,
+    item.contact ?? "",
   );
   const { line1, line2, brand } = splitWddHeroTitle(title);
+
+  if (!title || !subtitle || !buttonText || !imageUrl || !hotline) {
+    return null;
+  }
 
   const telHref = `tel:${hotline.replace(/[^\d+]/g, "")}`;
 
@@ -90,7 +94,7 @@ export default function Hero() {
             <div className="relative aspect-[18/12] w-full">
               <Image
                 src={imageUrl}
-                alt={item?.image?.alt_text || title}
+                alt={item.image?.alt_text || title}
                 fill
                 className="rounded-none object-contain shadow-[0_24px_64px_rgba(0,0,0,0.12)] md:rounded-[20px] md:object-cover"
                 sizes="(100vw)"

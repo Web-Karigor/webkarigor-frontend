@@ -9,7 +9,6 @@ import {
 import content from "@/data/website-design-development-content.json";
 import { useWebDesignDevelopmentPageQuery } from "@/hooks/queries/useWebDesignDevelopmentPageQuery";
 import { wddSectionItem } from "@/lib/web-design-development-page";
-import { WEBSITE_SEO } from "@/lib/website-seo-content";
 
 const ICONS = { Briefcase, Handshake, TrendingUp, UserRound };
 const REASONS = content.whyChooseUs.items;
@@ -18,10 +17,11 @@ export default function WhyChoose() {
   const { data } = useWebDesignDevelopmentPageQuery();
   const item = wddSectionItem(data?.data?.sections?.why_webkarigor);
 
-  const eyebrow = item?.title?.trim() || "Why Webkarigor";
-  const title = WEBSITE_SEO.whyChooseHeading;
-  const description =
-    item?.subtitle_two?.trim() || content.features.description;
+  const eyebrow = item?.title?.trim() ?? "";
+  const title = item?.subtitle?.trim() ?? "";
+  const description = item?.subtitle_two?.trim() ?? "";
+
+  if (!eyebrow || !title || !description) return null;
 
   return (
     <section className="bg-[#f8fafb] px-5 py-[clamp(64px,8vw,96px)]">
