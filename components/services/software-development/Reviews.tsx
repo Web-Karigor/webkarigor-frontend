@@ -46,9 +46,12 @@ function TestimonialCard({ item }: { item: Testimonial }) {
     <article className="group flex w-[min(88vw,360px)] shrink-0 cursor-pointer flex-col rounded-[16px] border border-[#EEF0F3] bg-white p-6 shadow-[0_8px_28px_rgba(24,33,77,0.06)] transition-colors duration-300 hover:border-transparent hover:bg-[#0EC47B] sm:w-[340px] sm:p-7">
       <Stars count={5} />
 
-      <p className="mt-4 m-0 min-h-[100px] flex-1 font-montserrat text-[14px] font-medium leading-[1.65] text-[#475467] transition-colors duration-300 group-hover:text-white">
-        &ldquo;{item.quote}&rdquo;
-      </p>
+      <p
+        className="mt-4 m-0 min-h-[100px] flex-1 font-montserrat text-[14px] font-medium leading-[1.65] text-[#475467] transition-colors duration-300 group-hover:text-white"
+        dangerouslySetInnerHTML={{
+          __html: item.quote,
+        }}
+      />
 
       <div className="mt-5 flex items-center gap-3">
         <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-[#E8F3FE] ring-0 transition-[box-shadow] duration-300 group-hover:ring-2 group-hover:ring-white/80">
@@ -86,11 +89,10 @@ function MarqueeRow({
   return (
     <div className="group/testimonials w-full overflow-hidden">
       <div
-        className={`flex w-max gap-5 will-change-transform motion-reduce:animate-none group-hover/testimonials:[animation-play-state:paused] ${
-          direction === "rtl"
-            ? "animate-testimonials-rtl [animation-duration:110s]"
-            : "animate-testimonials-ltr [animation-duration:110s]"
-        }`}
+        className={`flex w-max gap-5 will-change-transform motion-reduce:animate-none group-hover/testimonials:[animation-play-state:paused] ${direction === "rtl"
+          ? "animate-testimonials-rtl [animation-duration:110s]"
+          : "animate-testimonials-ltr [animation-duration:110s]"
+          }`}
       >
         {copies.map((item, index) => (
           <TestimonialCard
@@ -114,7 +116,7 @@ export default function Reviews() {
           quote: post.fields?.quote?.trim() ?? "",
           name: post.fields?.name?.trim() ?? "",
           role: post.fields?.role?.trim() ?? "",
-          avatar: post.fields?.avatar?.trim() || FALLBACK_AVATAR,
+          avatar: post.fields?.avatar?.url ?? "",
         }))
         .filter((item) => item.quote && item.name),
     [data],

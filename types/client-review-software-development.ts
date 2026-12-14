@@ -1,8 +1,15 @@
+interface Avatar {
+  id: number;
+  url: string;
+  name: string;
+  alt_text: string;
+}
+
 export type ClientReviewSoftwareDevelopmentFields = {
   quote: string;
   name: string;
   role: string;
-  avatar?: string;
+  avatar?: Avatar;
   highlight?: string | boolean;
 };
 
