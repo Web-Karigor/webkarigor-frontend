@@ -35,7 +35,6 @@ export default function Home() {
       <Clients />
       <HeroSlider />
       <Services />
-
       <AIFeature />
       <Offerings />
       <VideoSection />

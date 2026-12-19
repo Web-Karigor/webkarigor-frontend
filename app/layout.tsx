@@ -50,8 +50,8 @@ const museoModerno = MuseoModerno({
 });
 
 export const metadata: Metadata = {
-  title: "Webkarigor",
-  description: "",
+  title: "Website Design & Development Company in Bangladesh",
+  description: "Looking for a website design and development company in Bangladesh? Webkarigor builds business and ecommerce websites. Request a quote today!",
   icons: {
     icon: "/favicon.png",
   },
